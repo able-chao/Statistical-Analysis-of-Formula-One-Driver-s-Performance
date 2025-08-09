@@ -1,0 +1,12 @@
+
+	Paired t-test
+
+data:  hamilton_times and leclerc_times
+t = -5.1361, df = 20, p-value = 5.03e-05
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -791.6424 -334.3420
+sample estimates:
+mean difference 
+      -562.9922 
+

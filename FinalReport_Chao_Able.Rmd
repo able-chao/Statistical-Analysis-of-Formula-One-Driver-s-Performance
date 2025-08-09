@@ -1,0 +1,158 @@
+---
+title: "FinalReport_Chao_Able"
+author: "Able Chao"
+date: "2025-03-15"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Abstract
+
+  The 2025 Formula One season is fast approaching, along with it comes one of the biggest talking points of the last year and this year. That being the unbelievable driver pairing at Scuderia Ferrari: Lewis Hamilton, arguably the greatest F1 driver of all time, and Charles Leclerc, Ferrari's golden child. The key question this study aims to answer is: Who will be the fastest Ferrari driver in 2025? This analysis examines lap times from both drivers over a six year period(2018 - 2024) across 30 selected races where both drivers finished. Statistical tests and visualizations are used to compare their performances beyond just race results, instead focusing more on race lap times. A paired t-test find that Hamilton's lap times are faster than Leclerc's by an average of 563 milliseconds (0.563) per lap, supporting the conclusion that Hamilton is the faster driver. 
+
+
+## 1 Introduction 
+
+  After the shocking announcement ,one year ago in February, Lewis Hamilton has left Mercedes-AMG Petornas F1 team and will be joining Scuderia Ferrari at the start of 2025. The  Ferrari driver pairing of **Lewis Hamilton** and **Charles Leclerc** raises the question: **Who will be the faster driver at Ferrari?** This analysis evaluates lap times from **2018 to 2024** to determine their relative speed based on 30 selected races. This analysis aims to go beyond simple race results to assess how each driver achieved their results by comparing lap times from 30 races across the 2018 to 2024 season, where btoh drivers completed the race. By analyzing cleaned lap time data, visualizations, and statistical tests, we determine who has histroically been the faster driver. 
+
+
+
+## 2 Data Description
+
+## 2.1 Dataset Overview
+
+  The data set consists of lap times from 30 races where both drivers completed an equal number of laps. Data was cleaned and processed to ensure comparability. Hamilton is labeled as Driver ID: 1, and Leclerc is labeled as Driver ID: 844. The following variables are also present. Race Id: Unique identifier for each race. lap: the lap number in the race. milliseconds: Lap time recorded in milliseconds. 
+
+## 2.2 Data Cleaning and Processing 
+
+
+  Removed incomplete race data (if drivers did not have equal laps completed) 
+ 
+  Converted lap times to numeric values for analysis. 
+
+  Computed average lap times per race per driver for comparison. 
+
+
+
+## 3 Data Visulaization
+
+To visualize the difference in lap times, a box plot was created.
+
+  Key Observations: 
+  
+    Hamilton's lap times are consistently quicker than Leclerc's
+    
+    Leclerc's lap times show much more variation, suggesting he lacks consistency in his laps. 
+    
+    The performance gap is clearly in favor of Hamilton. 
+    
+
+```{r, echo=FALSE, fig.width=6, fig.height=4, warning=FALSE, message=FALSE}
+library(ggplot2)
+lap_times <- read.csv("processed_lap_times.csv")
+boxplot_plot <- ggplot(lap_times, aes(x = as.factor(driverId), y = avg_lap_time, fill = as.factor(driverId))) +
+  geom_boxplot() +
+  labs(title = "Lap Time Comparison: Hamilton vs. Leclerc", x = "Driver", y = "Average Lap Time (ms)") +
+  theme_minimal()
+print(boxplot_plot)
+```
+
+
+
+## 4 Statistical Analysis
+
+## 4.1 Methodology: Paired T-Test
+
+  A paired t-test was used to determine whether Hamilton and Leclerc's lap times are significantly different. This test compares the lap times for the same races to eliminate track condition biases. Along with ensuring as fair of a test as possible.The results of this analysis will determine whether Hamilton or Leclerc is the faster driver based on historical data. These insights can help anticipate Ferrari’s performance in the 2025 Formula One season.
+
+## 4.2 Results
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+library(tidyverse)
+
+t_test_result <- readLines("t_test_results.txt")
+cat(t_test_result, sep="\n")
+
+
+```
+
+## 4.3 Interpretation 
+
+  The mean lap time difference is ~562.99 milliseconds, meaning Hamilton is, on average 563 milliseconds or 0.563 seconds faster per lap than Leclerc. 
+
+  The p-value (5.03e-05) is incredibly small, confirming the difference in pace is statistically significant. 
+
+  The confidence interval (-791.6424 -334.3420) means we are 95% confident that Hamilton is faster than Leclerc by at least ~334 milliseconds or 0.334 seconds per lap. 
+
+
+
+
+## 5 Case Study: The 2019 Singapore Grand Prix
+  One of the few races in the data set where Leclerc outpaced Hamilton was the 2019 Singapore Grand Prix. However, the margin was minimal, with Leclerc being just 32.25 milliseconds (0.032 seconds) faster per lap. The difference is nearly negligible in racing terms.
+Analyzing lap times across the race reveals fluctuations due to pit stop timing and race interruptions such as yellow flags. These factors caused noticeable spikes in lap times for both drivers. The data set includes all racing laps, accounting for these variations. Notably Leclerc began this race on pole, (started first), although he did not win the race, this race demonstrated the potential he has as he was constantly able to maintain track position over a prime Lewis Hamilton. A line graph and box plot of their lap times presented below presents truly how close and evenly matched they were that night. 
+
+## 5.1 Lap Time Comparison
+  
+```{r, echo = FALSE, warning=FALSE, message=FALSE}
+
+lap_times <- read_csv("cleaned_lap_times.csv")  
+
+lap_times <- lap_times %>%
+  mutate(time_seconds = milliseconds / 1000)
+
+ggplot(lap_times, aes(x = as.factor(driverId), y = time_seconds)) +
+  geom_boxplot(fill = "skyblue", color = "black") +
+  labs(title = "Lap Time Comparison Across Drivers",
+       x = "Driver ID",
+       y = "Lap Time (Seconds)") +
+  theme_minimal()
+
+race_id_to_plot <- 1024  # Change to the desired race ID
+
+race_data <- lap_times %>%
+  filter(raceId == race_id_to_plot)
+
+ggplot(race_data, aes(x = lap, y = time_seconds, color = as.factor(driverId))) +
+  geom_line(size = 1) +
+  labs(title = paste("Lap Time Trend - Race", race_id_to_plot),
+       x = "Lap Number",
+       y = "Lap Time (Seconds)",
+       color = "Driver ID") +
+  theme_minimal()
+
+```
+
+
+## 5.2 Underlying Pace
+
+  I bring up this race in particular to demonstrate how closely matched they would be if Leclerc can be more consistent. It's worth noting the Singapore Grand Prix is considered by many to one of the hardest Grand Prix on the calendar. 
+
+
+## 6 Conclusion
+  
+## 6.1 Answering Research Question 
+
+  Based on the lap time data Lewis Hamilton is likely to be the faster driver at Ferrari. However the average of 0.563 per lap likely won't be true. Given Hamilton is likely in final chapter of his career, and more recently Leclerc has been having less crashes in races. Regardless the statistical test confirms that the difference is highly significant. Moreover, Leclerc in the times analyzed showed high variability in his lap times, indicating a lack of consistency.
+What this means for 2025 is Hamilton's experience and speed will likely prove him an edge over Leclerc, however if Leclerc is able to improve his consistency, then perhaps they maybe be on even footing. 
+More importantly than the inter-team battle is the 2025 championship. If Ferrari is able to provide a competitive car, both Hamilton and Leclerc could be a strong title contender in 2025. 
+
+## 6.2 Future Research
+
+  In the future, more could be done to analyze their pace, more specially, their qualifying pace to determine one-lap speed differences. As Leclerc is said to be best over one lap in recent years. A title notably previously given to Hamilton in his early years. Another improvement in the future would be to incorporate weather conditions and track types to see if certain weather conditions or certain tracks can provide an edge to one driver.
+
+## 6.3 Final Thoughts 
+
+  This project provides a data-driven answer to one of the biggest questions in F1 for 2025: 
+Who will be the fastest Ferrari driver? 
+Answer: Sir Lewis Hamilton. 
+
+  Will this analysis translate to race victories this season? Only the stopwatch will tell now. 
+
+
+## 7 References 
+  Data source: [Formula 1 Dataset on Kaggle](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020?select=races.csv)
+
+
